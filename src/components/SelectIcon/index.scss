@@ -1,0 +1,33 @@
+.icon-box {
+  width: 100%;
+  .el-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--el-text-color-regular);
+  }
+}
+.icon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 120px);
+  justify-content: space-evenly;
+  max-height: 60vh;
+  .icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 42px;
+    padding: 20px 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    &:hover {
+      transform: scale(1.2);
+    }
+    span {
+      margin-top: 5px;
+      line-height: 20px;
+      text-align: center;
+    }
+  }
+}

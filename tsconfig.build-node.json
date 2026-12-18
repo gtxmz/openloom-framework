@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "emitDeclarationOnly": false,
+    "declaration": false,
+    "sourceMap": false,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": false,
+    "lib": ["ESNext"],
+    "types": ["node"],
+    "rootDir": "./src",
+    "outDir": "dist"
+  },
+  "include": ["src/deps-check/**/*.ts"]
+}

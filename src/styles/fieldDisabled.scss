@@ -1,0 +1,16 @@
+/**
+ * 表单字段禁用皮肤（PC Element Plus）。
+ *
+ * EP 的表单项标签不随控件 disabled 变灰（只有控件本体灰化），
+ * 由 ComponentRenderer 在「真禁用」的表单字段根元素挂 `.openloom-field-disabled`，
+ * 这里把标签文字按禁用色呈现；必填星号保留主题色（与移动端 van-field--disabled 口径一致）。
+ * 只读（含权限只读折回禁用）不挂该类，标签保持正常色。
+ */
+
+.openloom-field-disabled {
+  /* class 落在 form-item 根（后代）或标签自身（自身）两种挂载位置都要覆盖 */
+  .el-form-item__label,
+  &.el-form-item__label {
+    color: var(--el-text-color-placeholder);
+  }
+}

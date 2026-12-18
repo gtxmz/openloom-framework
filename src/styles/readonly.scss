@@ -1,0 +1,308 @@
+/**
+ * 权限只读皮肤（PC Element Plus + 移动端 Vant）。
+ *
+ * 只在 `.openloom-perm-readonly` 作用域内生效：把「禁用」的灰化外观还原为「只读」——
+ * 底色/文字/边框回到正常值，去掉 not-allowed 光标与半透明，值可选中复制，但仍不可操作。
+ *
+ * class 由两处绑定：
+ * - PC：ComponentRenderer 绑在权限只读的表单控件根元素上（单根渲染器经 attr fallthrough 落地）；
+ * - 移动端：多根渲染器无法 fallthrough，由各物料在根元素自行绑定同名 class。
+ *
+ * 注意：EP/Vant 的组件级禁用变量定义在组件自身选择器上（如 `.el-checkbox`），
+ * 作用域根上的同名变量会被其覆盖，因此组件专属变量一律写成 `.openloom-perm-readonly .el-xxx { ... }`。
+ * 规则需同时覆盖「class 落在 form-item 根（后代）」与「class 落在控件自身（自身）」两种挂载位置。
+ */
+
+.openloom-perm-readonly {
+  /* 只读值可选中复制；光标回到默认（不是 not-allowed） */
+  cursor: default;
+  user-select: text;
+
+  /* EP 通用禁用变量：input / textarea / upload dragger / input-number 等直接读这三个 */
+  --el-disabled-bg-color: var(--el-fill-color-blank);
+  --el-disabled-text-color: var(--el-text-color-regular);
+  --el-disabled-border-color: var(--el-border-color);
+
+  .is-disabled,
+  &.is-disabled {
+    cursor: default;
+  }
+
+  /* ==================== Element Plus ==================== */
+
+  /* input / textarea：变量已还原底色与文字，这里只去光标态 */
+  .el-input.is-disabled .el-input__wrapper,
+  &.el-input.is-disabled .el-input__wrapper {
+    cursor: default;
+  }
+
+  .el-input.is-disabled .el-input__inner,
+  &.el-input.is-disabled .el-input__inner {
+    cursor: default;
+  }
+
+  .el-input.is-disabled .el-input__icon,
+  &.el-input.is-disabled .el-input__icon {
+    cursor: default;
+  }
+
+  .el-textarea.is-disabled .el-textarea__inner,
+  &.el-textarea.is-disabled .el-textarea__inner {
+    cursor: default;
+  }
+
+  /* select：wrapper 背景是硬编码的 fill-color-light，需定点还原 */
+  .el-select__wrapper.is-disabled,
+  &.el-select__wrapper.is-disabled {
+    background-color: var(--el-fill-color-blank);
+    box-shadow: 0 0 0 1px var(--el-border-color) inset;
+    color: var(--el-text-color-regular);
+    cursor: default;
+  }
+
+  .el-select__wrapper.is-disabled:hover,
+  &.el-select__wrapper.is-disabled:hover {
+    box-shadow: 0 0 0 1px var(--el-border-color) inset;
+  }
+
+  .el-select__wrapper.is-disabled .el-select__selected-item,
+  &.el-select__wrapper.is-disabled .el-select__selected-item {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-select__wrapper.is-disabled .el-select__caret,
+  .el-select__wrapper.is-disabled .el-tag,
+  .el-select__wrapper.is-disabled input,
+  &.el-select__wrapper.is-disabled .el-select__caret,
+  &.el-select__wrapper.is-disabled .el-tag,
+  &.el-select__wrapper.is-disabled input {
+    cursor: default;
+  }
+
+  /* checkbox：EP 把禁用色挂在 checkbox 自身的变量上，必须用更高特异性重新定义 */
+  .el-checkbox,
+  &.el-checkbox {
+    --el-checkbox-disabled-input-fill: var(--el-fill-color-blank);
+    --el-checkbox-disabled-border-color: var(--el-border-color);
+    --el-checkbox-disabled-icon-color: var(--el-text-color-placeholder);
+    --el-checkbox-disabled-checked-input-fill: var(--el-color-primary);
+    --el-checkbox-disabled-checked-input-border-color: var(--el-color-primary);
+    --el-checkbox-disabled-checked-icon-color: var(--el-color-white);
+  }
+
+  .el-checkbox__input.is-disabled .el-checkbox__inner,
+  &.el-checkbox__input.is-disabled .el-checkbox__inner {
+    cursor: default;
+  }
+
+  .el-checkbox__input.is-disabled .el-checkbox__inner::after,
+  &.el-checkbox__input.is-disabled .el-checkbox__inner::after {
+    cursor: default;
+  }
+
+  .el-checkbox__input.is-disabled + span.el-checkbox__label,
+  &.el-checkbox__input.is-disabled + span.el-checkbox__label {
+    color: var(--el-text-color-regular);
+    cursor: default;
+  }
+
+  /* radio：勾选态被 EP 一并灰化，这里还原为正常主色圆点 */
+  .el-radio__input.is-disabled .el-radio__inner,
+  &.el-radio__input.is-disabled .el-radio__inner {
+    background-color: var(--el-fill-color-blank);
+    border-color: var(--el-border-color);
+    cursor: default;
+  }
+
+  .el-radio__input.is-disabled.is-checked .el-radio__inner,
+  &.el-radio__input.is-disabled.is-checked .el-radio__inner {
+    background-color: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+  }
+
+  .el-radio__input.is-disabled.is-checked .el-radio__inner::after,
+  &.el-radio__input.is-disabled.is-checked .el-radio__inner::after {
+    background-color: var(--el-color-white);
+  }
+
+  .el-radio__input.is-disabled + span.el-radio__label,
+  &.el-radio__input.is-disabled + span.el-radio__label {
+    color: var(--el-text-color-regular);
+    cursor: default;
+  }
+
+  /* switch：EP 只加 opacity:.6 */
+  .el-switch.is-disabled,
+  &.el-switch.is-disabled {
+    opacity: 1;
+  }
+
+  .el-switch.is-disabled .el-switch__core,
+  .el-switch.is-disabled .el-switch__label,
+  &.el-switch.is-disabled .el-switch__core,
+  &.el-switch.is-disabled .el-switch__label {
+    cursor: default;
+  }
+
+  /* rate：禁用的空心星色变量还原 */
+  .el-rate,
+  &.el-rate {
+    --el-rate-disabled-void-color: var(--el-rate-void-color);
+  }
+
+  .el-rate.is-disabled .el-rate__item,
+  &.el-rate.is-disabled .el-rate__item {
+    cursor: default;
+  }
+
+  /* slider：禁用色还原为主色（轨道与按钮） */
+  .el-slider,
+  &.el-slider {
+    --el-slider-disabled-color: var(--el-color-primary);
+  }
+
+  .el-slider__runway.is-disabled,
+  .el-slider__runway.is-disabled .el-slider__button-wrapper,
+  .el-slider__runway.is-disabled .el-slider__button,
+  &.el-slider__runway.is-disabled,
+  &.el-slider__runway.is-disabled .el-slider__button-wrapper,
+  &.el-slider__runway.is-disabled .el-slider__button {
+    cursor: default;
+  }
+
+  /* color-picker：色块 opacity:.3、触发器灰底 */
+  .el-color-picker.is-disabled .el-color-picker__trigger,
+  &.el-color-picker.is-disabled .el-color-picker__trigger {
+    background-color: var(--el-fill-color-blank);
+    cursor: default;
+  }
+
+  .el-color-picker.is-disabled .el-color-picker__color,
+  &.el-color-picker.is-disabled .el-color-picker__color {
+    opacity: 1;
+  }
+
+  /* upload：dragger 灰底与文字 */
+  .el-upload.is-disabled,
+  &.el-upload.is-disabled {
+    cursor: default;
+  }
+
+  .el-upload.is-disabled .el-upload-dragger,
+  &.el-upload.is-disabled .el-upload-dragger {
+    background-color: var(--el-fill-color-blank);
+    cursor: default;
+  }
+
+  .el-upload.is-disabled .el-upload-dragger .el-upload__text,
+  &.el-upload.is-disabled .el-upload-dragger .el-upload__text {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-upload.is-disabled .el-upload-dragger .el-upload__text em,
+  &.el-upload.is-disabled .el-upload-dragger .el-upload__text em {
+    color: var(--el-color-primary);
+  }
+
+  /* input-number：加减按钮的禁用边框与文字 */
+  .el-input-number.is-disabled .el-input-number__increase,
+  .el-input-number.is-disabled .el-input-number__decrease,
+  &.el-input-number.is-disabled .el-input-number__increase,
+  &.el-input-number.is-disabled .el-input-number__decrease {
+    border-color: var(--el-border-color);
+    color: var(--el-text-color-placeholder);
+    cursor: default;
+  }
+
+  /* ==================== Vant 4 ==================== */
+
+  /* switch / slider：opacity 变量 */
+  .van-switch--disabled,
+  &.van-switch--disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .van-slider--disabled,
+  &.van-slider--disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .van-slider--disabled .van-slider__button-wrapper,
+  &.van-slider--disabled .van-slider__button-wrapper {
+    cursor: default;
+  }
+
+  .van-stepper--round .van-stepper__plus--disabled,
+  .van-stepper--round .van-stepper__minus--disabled,
+  &.van-stepper--round .van-stepper__plus--disabled,
+  &.van-stepper--round .van-stepper__minus--disabled {
+    opacity: 1;
+  }
+
+  /* checkbox：未选中还原白底细边框，选中还原主色勾选 */
+  .van-checkbox__icon--disabled,
+  &.van-checkbox__icon--disabled {
+    cursor: default;
+  }
+
+  .van-checkbox__icon--disabled .van-icon,
+  &.van-checkbox__icon--disabled .van-icon {
+    background-color: transparent;
+    border-color: var(--van-checkbox-border-color);
+  }
+
+  .van-checkbox__icon--disabled.van-checkbox__icon--checked .van-icon,
+  &.van-checkbox__icon--disabled.van-checkbox__icon--checked .van-icon {
+    color: var(--van-white);
+    background-color: var(--van-checkbox-checked-icon-color);
+    border-color: var(--van-checkbox-checked-icon-color);
+  }
+
+  .van-checkbox__label,
+  &.van-checkbox__label {
+    color: var(--van-text-color);
+  }
+
+  /* radio：同上 */
+  .van-radio__icon--disabled,
+  &.van-radio__icon--disabled {
+    cursor: default;
+  }
+
+  .van-radio__icon--disabled .van-icon,
+  &.van-radio__icon--disabled .van-icon {
+    background-color: transparent;
+    border-color: var(--van-radio-border-color);
+  }
+
+  .van-radio__icon--disabled.van-radio__icon--checked .van-icon,
+  &.van-radio__icon--disabled.van-radio__icon--checked .van-icon {
+    color: var(--van-white);
+    background-color: var(--van-radio-checked-icon-color);
+    border-color: var(--van-radio-checked-icon-color);
+  }
+
+  .van-radio__label,
+  &.van-radio__label {
+    color: var(--van-text-color);
+  }
+
+  /* rate：禁用的全灰星里把点亮星还原为主色（未点亮仍是空心灰） */
+  .van-rate__icon--disabled,
+  &.van-rate__icon--disabled {
+    color: var(--van-rate-icon-void-color);
+  }
+
+  .van-rate__icon--disabled.van-rate__icon--full,
+  &.van-rate__icon--disabled.van-rate__icon--full {
+    color: var(--van-rate-icon-full-color);
+  }
+
+  /* uploader：整体半透明 */
+  .van-uploader__wrapper--disabled,
+  &.van-uploader__wrapper--disabled {
+    opacity: 1;
+  }
+}

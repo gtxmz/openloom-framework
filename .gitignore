@@ -1,0 +1,12 @@
+node_modules/
+dist/
+pnpm-lock.yaml
+*.tgz
+*.log
+.npmrc
+.DS_Store
+.idea/
+.vscode/
+.cache/
+coverage/
+docs/

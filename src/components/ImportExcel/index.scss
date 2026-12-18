@@ -1,0 +1,50 @@
+.upload {
+  width: 80%;
+}
+
+@keyframes cursor-blinks {
+  0% {
+    opacity: 1;
+    display: block;
+  }
+  50% {
+    opacity: 0;
+    display: none;
+  }
+  100% {
+    opacity: 1;
+    display: block;
+  }
+}
+.warn {
+  color: #ff8c00;
+}
+.error {
+  color: red;
+}
+.info {
+  color: blue;
+}
+.msg-box {
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  height: 200px;
+}
+
+.cursor {
+  width: 0;
+  overflow: visible;
+  position: relative;
+}
+
+.line {
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  background: black;
+  left: 0;
+  bottom: 0;
+  animation: cursor-blinks 0.5s infinite steps(1, start);
+}
+

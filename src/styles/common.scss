@@ -1,0 +1,281 @@
+/* flex */
+.flx-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flx-justify-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flx-align-center {
+  display: flex;
+  align-items: center;
+}
+
+/* clearfix */
+.clearfix::after {
+  clear: both;
+  display: block;
+  height: 0;
+  overflow: hidden;
+  content: "";
+}
+
+/* 文字单行省略号 */
+.sle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 文字多行省略号 */
+.mle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* 文字多了自动換行 */
+.break-word {
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* fade-transform */
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all 0.2s;
+}
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.2s;
+}
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.2s;
+}
+
+/* breadcrumb-transform */
+.breadcrumb-enter-active {
+  transition: all 0.2s;
+}
+.breadcrumb-enter-from,
+.breadcrumb-leave-active {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* scroll bar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--el-border-color-darker);
+  border-radius: 20px;
+}
+
+/* nprogress */
+#nprogress .bar {
+  background: var(--el-color-primary) !important;
+}
+#nprogress .spinner-icon {
+  border-top-color: var(--el-color-primary) !important;
+  border-left-color: var(--el-color-primary) !important;
+}
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--el-color-primary),
+  0 0 5px var(--el-color-primary) !important;
+}
+
+/* 外边距、内边距全局样式 */
+@for $i from 0 through 100 {
+  .mt#{$i} {
+    margin-top: #{$i}px !important;
+  }
+  .mr#{$i} {
+    margin-right: #{$i}px !important;
+  }
+  .mb#{$i} {
+    margin-bottom: #{$i}px !important;
+  }
+  .ml#{$i} {
+    margin-left: #{$i}px !important;
+  }
+  .pt#{$i} {
+    padding-top: #{$i}px !important;
+  }
+  .pr#{$i} {
+    padding-right: #{$i}px !important;
+  }
+  .pb#{$i} {
+    padding-bottom: #{$i}px !important;
+  }
+  .pl#{$i} {
+    padding-left: #{$i}px !important;
+  }
+}
+:root {
+  --table-height: 35px;
+  --element-spacing: 5px;
+  --layout-header-height: 45px;
+  --menu-item-height: 40px;
+}
+.el-sub-menu .el-menu-item {
+  height: var(--menu-item-height) !important;
+  line-height: var(--menu-item-height) !important;
+}
+.el-sub-menu__title {
+  height: var(--menu-item-height) !important;
+  line-height: var(--menu-item-height) !important;
+}
+.el-menu-item {
+  height: var(--menu-item-height) !important;
+  line-height: var(--menu-item-height) !important;
+}
+.el-table__row {
+  height: var(--table-height) !important;
+}
+.table-box .el-table .el-table__row, .table-main .el-table .el-table__row {
+  height: var(--table-height) !important;
+}
+
+// 表格表头高度
+.table-box .el-table .el-table__header th, .table-main .el-table .el-table__header th {
+  height: 40px !important;
+}
+
+// 分页组件距离表格的上边距
+.table-box .el-pagination, .table-main .el-pagination {
+  // margin-top: 10px !important;
+  // margin-bottom: 10px !important;
+}
+.message-box span {
+  vertical-align: middle
+}
+.message-box span + span {
+  margin-left: 5px;
+}
+.message-box span + .el-alert {
+  margin-top: 10px;
+}
+
+// 对于添加了 .changeTitleColor 的类，修改通知标题的颜色
+.el-notification.changeTitleColor {
+  .el-notification--error + div {
+    h2 {
+      color: var(--el-color-error);
+    }
+  }
+  .el-notification--warning + div {
+    h2 {
+      color: var(--el-color-warning);
+    }
+  }
+  .el-notification--success + div {
+    h2 {
+      color: var(--el-color-success);
+    }
+  }
+  .el-notification--info + div {
+    h2 {
+      color: var(--el-color-info);
+    }
+  }
+}
+.el-col + .el-col {
+  padding-left: var(--element-spacing);
+}
+
+// 表格操作列中的小按钮图标间隔2px
+.minBtn + .minBtn {
+  margin-left: 2px !important;
+}
+
+// 表格操作列中的小按钮图标宽度20px
+.minBtn {
+  width: 20px;
+}
+.icon-help {
+  display: block;
+  flex-shrink: 0;
+  margin-left: 2px;
+  color: #ff8c00
+}
+.icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center
+}
+.data-error {
+  color: white;
+  background-color: red;
+}
+.data-warning {
+  color: white;
+  background-color: orange;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading {
+  animation: spin 1.5s linear infinite;
+}
+.table-row-disabled {
+  --el-table-tr-bg-color: rgb(200 200 200 / 10%);
+}
+
+/* ====== 表单校验定位高亮 ====== */
+/* 整页校验失败后滚动到首个未填/出错组件，外圈红色脉冲闪两次（不改变布局） */
+@keyframes openloom-field-error-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 108, 108, 0);
+  }
+  45% {
+    box-shadow:
+      0 0 0 3px rgba(245, 108, 108, 0.55),
+      0 0 14px rgba(245, 108, 108, 0.35);
+  }
+}
+.openloom-field-error-flash {
+  animation: openloom-field-error-flash 0.7s ease-in-out 2;
+}
+
+/* ====== 打印样式 ====== */
+/* 注意：设计器页面推荐使用 PageRenderer.printPage() 进行所见即所得打印（html2canvas 截图）
+   以下 CSS 仅作为浏览器直接 Ctrl+P 打印时的基础优化 */
+@media print {
+  html, body, #app {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .el-container,
+  .el-main {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* 隐藏导航、侧边栏等非内容区域 */
+  .el-aside,
+  .el-header,
+  .el-footer,
+  .el-tabs__header,
+  .tabs-box,
+  .ThemeDrawer {
+    display: none !important;
+  }
+}

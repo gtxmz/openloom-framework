@@ -1,0 +1,53 @@
+/**
+ * 列下拉选项样式（两行式：主行列名+类型徽标+PK/NOT NULL 标记，次行列注释）。
+ * 下拉弹层挂载在 body 下，scoped 样式不生效，使用方须以非 scoped 样式引入，
+ * 并在 el-select 上声明 popper-class="df-column-select-popper"。
+ */
+.df-column-select-popper {
+  .el-select-dropdown__item {
+    height: auto;
+    padding: 6px 12px;
+    line-height: 1.5;
+  }
+
+  .df-column-option__main {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+
+  .df-column-option__name {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .df-column-option__type {
+    flex: none;
+    padding: 0 4px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    background: var(--el-fill-color-light, #f5f7fa);
+    border-radius: 3px;
+  }
+
+  .df-column-option__tag {
+    flex: none;
+    padding: 0 3px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--el-color-primary);
+    border: 1px solid var(--el-color-primary-light-5, #a0cfff);
+    border-radius: 3px;
+  }
+
+  .df-column-option__comment {
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
