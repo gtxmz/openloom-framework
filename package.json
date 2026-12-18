@@ -52,13 +52,13 @@
     "verify:plan": "node scripts/verify-plan.mjs"
   },
   "peerDependencies": {
-    "@element-plus/icons-vue": "^2.3.2",
-    "@iconify/vue": "^5.0.6",
-    "axios": "^1.22.0",
-    "element-plus": "^2.14.9",
-    "pinia": "^4.1.1",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.2"
+    "@element-plus/icons-vue": ">=2.3.2",
+    "@iconify/vue": ">=5.0.6",
+    "axios": ">=1.22.0",
+    "element-plus": ">=2.14.9",
+    "pinia": ">=4.1.1",
+    "vue": ">=3.5.47",
+    "vue-router": ">=5.7.2"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
